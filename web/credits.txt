@@ -1,0 +1,22 @@
+Speecheak | 英文跟讀
+
+原始碼不附教材與示範音檔。各站可自行加入有權使用的內容。
+未提供示範音檔時，會使用裝置的本機英文語音。
+
+開源元件與原始碼
+隨附的網頁程式、評分引擎和模型適用 GNU AGPL v3，完整條款位於 licenses/LICENSE。
+第三方元件、教材與示範音檔各自保留原有授權。
+本專案新增中文介面、錄音控制、獨立評分執行緒、逐詞回放、練習評分與本機啟動腳本。
+
+OpenPronounce | Copyright (c) 2025-2026 Jean-François Lépine
+https://github.com/OpenPronounce/OpenPronounce
+瀏覽器程式與評分資料來自 https://openpronounce.github.io/assets/try/
+參見 lib/、data/、licenses/NOTICE 和 licenses/cmudict.LICENSE。
+評分資料使用 Zhang 等人製作的 speechocean762 資料集（CC BY 4.0）。
+https://www.openslr.org/101/
+模型來自 https://huggingface.co/OpenPronounce/wav2vec2-base-phones-en
+模型說明見 licenses/model.md。
+
+ONNX Runtime Web 1.22.0 | MIT
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+參見 ort/ 和 licenses/onnxruntime-LICENSE。

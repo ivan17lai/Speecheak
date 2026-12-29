@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speecheak · 英文跟讀</title>
+<link rel="icon" href="icon.svg?v=s1"><link rel="stylesheet" href="style.css?v=lessons1">
+</head>
+<body>
+<svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2.5 5v14c3.5-1 6.5-1 9.5 1 3-2 6-2 9.5-1V5C18 4 15 4 12 6v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2M12 17h.01"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2q4 3 8 3v7q0 6-8 10-8-4-8-10V5q4 0 8-3M8.5 12l2.5 2.5 5-5"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 16v-3m4 3V8m4 8v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="voice" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor"/></symbol>
+<symbol id="paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 5H6q-2 0-2 2v12q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-2m-8 7h8m-8 4h6"/></symbol>
+</svg>
+<header class="bar">
+<div class="brand">Speecheak</div>
+<div class="top"><span role="status" id="state" title="錄音和評分都在這台裝置上完成">準備中</span><button id="guide" aria-label="使用說明" title="使用說明"><svg><use href="#help"/></svg><span>使用說明</span></button></div>
+</header>
+<main>
+<section class="unit" aria-labelledby="unitTitle">
+  <div class="row unitToolbar">
+    <button id="pickUnit" hidden aria-haspopup="dialog"><svg><use href="#book"/></svg><span id="weekLabel">選擇週次</span><svg><use href="#down"/></svg></button>
+    <button id="settings" aria-haspopup="dialog"><span id="ruleLabel">寬鬆 · 80 分</span><svg><use href="#tune"/></svg></button>
+  </div>
+  <h1 id="unitTitle">自由練習</h1>
+  <p id="unitNote" role="status" hidden></p>
+  <div id="weekly" hidden>
+    <div class="row progressHead"><span id="completion" role="status"></span>
+      <button id="summary" aria-haspopup="dialog"><svg><use href="#chart"/></svg>成績單</button>
+    </div>
+    <nav id="sentences" aria-label="切換句子與查看本週最高分"></nav>
+    <p id="storageWarning" role="alert" hidden>瀏覽器無法儲存進度，關閉分頁前請複製成績。</p>
+  </div>
+</section>
+<section class="composer" aria-label="朗讀練習">
+<div class="editor">
+  <div class="row promptBar"><span id="promptLabel"></span><a id="courseSource" hidden target="_blank" rel="noopener noreferrer">課程原文 ↗</a></div>
+  <textarea id="text" lang="en-US" placeholder="輸入或貼上英文…" aria-label="朗讀文字" spellcheck="false" aria-describedby="count" readonly></textarea>
+  <div class="row helper"><span id="count"></span>
+    <div class="tools" id="editTools" hidden><button id="pasteBtn"><svg><use href="#paste"/></svg>貼上</button><button id="clear" aria-label="清空文字" title="清空文字"><svg><use href="#trash"/></svg><span>清空</span></button></div>
+    <div class="tools" id="stepTools" hidden><button id="prev"><svg><use href="#arrow"/></svg>上一句</button><button id="next">下一句<svg><use href="#arrow"/></svg></button></div>
+  </div>
+</div>
+<div class="controls row">
+<div class="actions"><button id="uploadBtn" aria-label="匯入音訊" title="匯入音訊"><svg><use href="#upload"/></svg><span>匯入音訊</span></button><input id="file" type="file" accept="audio/*,.webm,.m4a" hidden>
+<button id="speak"><svg><use href="#voice"/></svg><span>示範朗讀</span></button></div>
+<div class="meter"><span id="time"></span><div class="wave" aria-hidden="true"></div></div>
+<button id="record" disabled aria-busy="true"><svg><use href="#mic"/></svg><span>模型載入中…</span></button>
+</div>
+</section>
+<p id="notice" role="status" hidden></p><button id="retry" hidden>重新載入模型</button>
+<section class="results" id="results" hidden aria-labelledby="scoreTitle">
+<div class="row"><h2 id="scoreTitle">本次結果</h2><span id="elapsed"></span></div>
+<audio id="player" controls preload="metadata"></audio>
+
+<div id="scores" aria-live="polite"></div><p id="warn" hidden></p>
+<div class="row reportHead"><h3>逐詞比對</h3><span>點選單字聽發音</span></div>
+<div id="marked" lang="en"></div><div id="detail" aria-live="polite"></div>
+<p id="extra"></p>
+<div class="export">
+<button id="copyReport"><svg><use href="#paste"/></svg>複製結果</button>
+<a id="saveAudio" download hidden>儲存錄音</a>
+</div>
+<p id="copyStatus" role="status"></p>
+<textarea id="manualCopy" readonly hidden aria-label="手動複製跟讀結果"></textarea>
+</section>
+<footer><svg><use href="#shield"/></svg>錄音不限時，僅在本機處理</footer>
+</main>
+<dialog id="weekDialog" aria-labelledby="weekTitle">
+  <div class="row"><h2 id="weekTitle">選擇單元</h2><button class="close" data-close aria-label="關閉"><svg><use href="#close"/></svg></button></div>
+  <div id="weekList"></div>
+  <div class="bottomAction"><button id="freePractice"><svg><use href="#paste"/></svg>自由練習 · 貼上自己的英文</button></div>
+</dialog>
+<dialog id="rulesDialog" aria-labelledby="rulesTitle">
+  <div class="row"><h2 id="rulesTitle">練習設定</h2><button class="close" data-close aria-label="關閉"><svg><use href="#close"/></svg></button></div>
+  <div class="guideText">
+    <h3>評分模式</h3><div id="topMode" aria-label="選擇模式" role="group" class="modes"></div>
+    <p id="modeHint"></p>
+    <h3>每句達標分數</h3>
+    <div class="targets"><button data-goal="80">80 分</button><button data-goal="82">82 分</button><label>自訂 <input form="ruleForm" required type="number" min="1" max="100" step="1" inputmode="numeric" id="goal"> 分</label></div>
+    <p>逐句達標才算完成。變更門檻會重新核對成績，不會清掉記錄。</p>
+  </div>
+  <form id="ruleForm"><button>套用設定</button></form>
+</dialog>
+<dialog id="reportDialog" aria-labelledby="reportTitle">
+  <div class="row"><h2 id="reportTitle">練習成績單</h2><button class="close" data-close aria-label="關閉"><svg><use href="#close"/></svg></button></div>
+  <div class="guideText">
+    <div id="reportScope" role="group" aria-label="顯示成績範圍" class="modes"><button data-scope="unit">整個單元</button><button data-scope="single">目前這句</button></div>
+    <div id="reportBody"></div>
+    <p id="summaryNotice" role="status"></p>
+    <textarea id="summaryText" hidden readonly aria-label="複製成績內容"></textarea>
+  </div>
+  <div class="bottomAction"><button id="copySummary"><svg><use href="#paste"/></svg>複製成績單</button></div>
+</dialog>
+<dialog id="dialog" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">使用說明</h2><button type="button" aria-label="關閉" id="dismiss"><svg><use href="#close"/></svg></button></div>
+<div class="guideText">
+<h3>開始跟讀</h3>
+<p>在自由練習中輸入或貼上英文，點「示範朗讀」聽整句。等模型就緒後，點「開始錄音」跟讀。右上角可調整模式和門檻。</p>
+<p id="weeklyGuide" hidden>點左上角週次切換單元，點第 1～5 句切換練習。每句各自達標才算完成。每次有效錄音都會分別計算三種模式，成績單只列選定模式的最高分。</p>
+<p>錄音不限時，請保持畫面開啟，讀完點「停止並評分」。也可以匯入音訊。長錄音會自動分段，按各段單字數加權計分，段落交界的判斷可能有誤差。可處理的長度取決於裝置記憶體和瀏覽器。</p>
+<h3>逐詞比對</h3>
+<p>點選結果中的單字，按「聽示範」聽英文讀音，再按「聽我的錄音」回放你讀的部分。沒有示範音檔時會使用裝置的本機英文語音。單獨朗讀和句子中的讀法可能不同。</p>
+<p>音標 /w/ → /m/ 表示參考音是 /w/，模型聽到的更像 /m/。紅色提示重點練習，黃色提示回聽，灰色虛線表示疑似漏讀。灰底無底線表示參考讀音不確定。</p>
+<details><summary>三種模式怎麼計分？</summary>
+<p>「寬鬆」會一起檢查發音詞典、模型辨識出的音、整詞及音素的評分。常見短詞在連讀時有相近音或弱讀，整詞和音素評分也支持時，會標為可接受。黃色只提示回聽，不能單憑它認定念錯。</p>
+<p>「標準」會標紅明顯的發音差異，較細微的差異標黃。「嚴格」會把額外偵測到的音素替換、漏音和多音也標紅。三種模式都保留常見弱讀和連音。</p>
+<p>嚴格分數是模型原始總分。標準和寬鬆是練習分，按讀對或發音相近的單字比例加分。綠色詞算 1，黃色詞依相似度最多算 0.85，紅色、漏讀和未聽清的詞不加分。</p>
+<p>練習分從原始總分起算，將距滿分的差距乘上上述比例的平方，再乘以標準 60% 或寬鬆 75%，加回原分。滿分或完全沒有可加分的詞時可能同分。準確度和語調是同一段錄音的原始指標。</p>
+</details>
+<details><summary>如何保留結果與錄音？</summary>
+<p>「複製結果」會複製本次分數和逐詞音標。「成績單」可顯示五句或單句的最高分。最高分保存在此瀏覽器，清除網站資料也會清除紀錄。同週切換時可回聽每句最近一次的錄音，換週或重新整理前請先儲存需要的音檔。</p>
+</details>
+<p class="license">本機評分使用 <a href="https://github.com/OpenPronounce/OpenPronounce" target="_blank" rel="noopener">OpenPronounce</a> · <a href="licenses/LICENSE" download>AGPL-3.0</a> · <a href="credits.txt" target="_blank">開源說明</a></p>
+</div>
+<form method="dialog"><button>知道了</button></form></dialog>
+<script>if(location.protocol==="file:"){document.getElementById("state").textContent="請從 Start.cmd 啟動";document.getElementById("notice").hidden=false;document.getElementById("notice").textContent="請雙擊同目錄的 Start.cmd 啟動網頁，瀏覽器直接開啟檔案無法載入模型。"}</script>
+<script type="module" src="src/app.js?v=lessons1"></script>
+</body></html>

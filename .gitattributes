@@ -1,0 +1,9 @@
+* text=auto
+*.cmd text eol=crlf
+*.js text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.wav binary
+*.wasm binary
+*.gz binary
+
